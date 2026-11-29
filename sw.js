@@ -1,4 +1,10 @@
-const CACHE_NAME = 'trpg-pdf-workspace-v1.0.5';
+// TRPG PDF Workspace - Service Worker
+// 方針：アプリ本体（index.html など同じサイトのファイル）は「ネットワーク優先」。
+//       開くたびにGitHubから最新を取得し、オフライン／通信が遅いときだけ保存済みのものを使う。
+//       PDF.jsなどの外部ライブラリ（バージョン固定のURL）は「キャッシュ優先」。
+// ※ 作業内容（PDF・注釈・メモ・ショートカット）はIndexedDBに保存されており、このキャッシュとは無関係なので、更新しても消えません。
+const CACHE_NAME = 'trpg-pdf-workspace-v1.0.6';
+const NETWORK_TIMEOUT_MS = 4000; // これ以上待っても応答がなければ保存済みのファイルで起動
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 const CDN = [
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs',
@@ -19,26 +25,40 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))); // 古い版のキャッシュを削除
     await self.clients.claim();
   })());
 });
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request) || await cache.match(request.url);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
-      if (response.ok && (new URL(request.url).origin === self.location.origin || request.mode === 'cors')) {
-        cache.put(request, response.clone()).catch(()=>{});
-      }
-      return response;
-    } catch (error) {
-      if (request.mode === 'navigate') return cache.match('./index.html');
-      throw error;
-    }
-  })());
+  if (new URL(request.url).origin === self.location.origin) event.respondWith(networkFirst(event));
+  else event.respondWith(cacheFirst(request));
 });
+async function networkFirst(event) {
+  const request = event.request;
+  const cache = await caches.open(CACHE_NAME);
+  const hasQuery = !!new URL(request.url).search;
+  // cache:'no-cache' ＝ GitHub Pagesの短期キャッシュに頼らず、毎回サーバーに最新かどうかを確認する
+  const network = fetch(request, {cache: 'no-cache'}).then(response => {
+    if (response && response.ok && response.type === 'basic' && !hasQuery) cache.put(request, response.clone()).catch(() => {});
+    return response;
+  });
+  event.waitUntil(network.catch(() => {})); // タイムアウト後も裏で最新を取得してキャッシュを更新
+  let timer, response = null;
+  const timeout = new Promise(resolve => { timer = setTimeout(() => resolve(null), NETWORK_TIMEOUT_MS); });
+  try { response = await Promise.race([network, timeout]); } catch (e) { /* オフライン */ }
+  clearTimeout(timer);
+  if (response && response.ok) return response;
+  const cached = await cache.match(request, {ignoreSearch: true}) || (request.mode === 'navigate' ? await cache.match('./index.html') : undefined);
+  if (cached) return cached;
+  return response || network; // 保存済みがなければネットワークの結果を待つ
+}
+async function cacheFirst(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const cached = await cache.match(request) || await cache.match(request.url);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok && request.mode === 'cors') cache.put(request, response.clone()).catch(() => {});
+  return response;
+}
