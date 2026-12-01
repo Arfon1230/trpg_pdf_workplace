@@ -18,12 +18,26 @@
 header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 2px 8px #17223830;z-index:20}header .brand{font-weight:750;letter-spacing:.02em;white-space:nowrap;margin-right:auto}header button{min-height:38px;padding:6px 11px;border-color:#53617a;background:#263753;color:#fff}header button.primary{background:#4c7be7;border-color:#4c7be7}header .filename{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#cdd6e6;font-size:13px}
 .toolbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:7px;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}.toolbar button{min-height:40px}.toolbar .group{display:flex;gap:6px;align-items:center;padding-right:9px;margin-right:2px;border-right:1px solid var(--line)}.toolbar .group:last-child{border:0}.toolbar .hint{font-size:12px;color:var(--muted)}.color{width:42px;height:40px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .workspace{display:grid;grid-template-columns:285px minmax(0,1fr);gap:0;min-height:0;flex:1}.sidebar{overflow:auto;background:#f8f9fc;border-right:1px solid var(--line);padding:12px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:11px;padding:11px}.panel h2{font-size:14px;margin:0 0 9px;color:#2b3852}.panel .sub{font-size:12px;color:var(--muted);margin:-4px 0 9px}.shortcut-list{display:flex;flex-wrap:wrap;gap:6px}.shortcut{display:flex;align-items:center;gap:3px;border:1px solid #cbd7f3;background:#f0f4ff;border-radius:9px;padding:4px 5px 4px 3px;min-height:36px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.shortcut .grip{color:#8a97b0;font-size:15px;line-height:1;padding:6px 3px;touch-action:none;cursor:grab}.shortcut .jump{cursor:inherit}.shortcut .jump{border:0;background:none;padding:3px 1px;min-height:27px;color:#234b9d;font-size:13px}.shortcut .mini{border:0;background:none;color:#68758a;padding:2px;min-height:24px;font-size:13px}.page-list{max-height:240px;overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.page-item{min-height:36px;padding:5px 2px;font-size:12px}.page-item.current{background:#e6edff;border-color:#7798e8;color:#1747a4;font-weight:700}.memo{width:100%;min-height:120px;resize:vertical;border:1px solid #d5dbe7;border-radius:9px;padding:9px;line-height:1.5;background:#fff}.memo-status{font-size:11px;color:var(--muted);margin-top:5px}.search-box{display:flex;gap:5px}.search-box input{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px}.search-results{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.5}
-.viewer{min-width:0;min-height:0;display:flex;flex-direction:column}.page-nav{background:#f8f9fc;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.page-nav input{width:62px;text-align:center;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:5px}.page-nav .spacer{flex:1}.page-nav .zoom-label{font-size:13px;font-weight:600;color:var(--accent);min-width:60px;min-height:40px;padding:5px 6px;text-align:center;border-style:dashed;border-color:#9db4e8;background:#f3f6ff}.stage-scroll{overflow:auto;min-height:0;flex:1;padding:18px 14px 38px;overscroll-behavior:contain;background:#dfe3eb;touch-action:pan-y}.empty{height:100%;min-height:300px;display:grid;place-items:center;text-align:center;color:#637087;padding:24px}.empty .inner{max-width:410px}.empty h1{font-size:22px;color:#273650;margin:0 0 8px}.empty p{line-height:1.7;font-size:14px}.empty button{margin:5px}.page-spread{display:flex;align-items:flex-start;justify-content:center;gap:12px;width:max-content;min-width:100%;margin:0 auto 20px}.page-wrap{position:relative;flex:none;margin:0;background:white;box-shadow:0 5px 22px #1d2c4530;touch-action:pan-y;overflow:hidden}.page-wrap canvas{position:absolute;inset:0;display:block}.page-wrap canvas.pdf-canvas{position:relative;inset:auto}.page-wrap canvas.ink-canvas{touch-action:pan-y}.stage-scroll.drawing,.stage-scroll.drawing .page-wrap,.stage-scroll.drawing .ink-canvas{touch-action:none}.page-shortcut-layer{position:absolute;inset:0;pointer-events:none;z-index:5}.pdf-shortcut{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #234b9d;border-radius:8px;background:#2457b9;color:#fff;font-weight:700;line-height:1;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px #17223855;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}.pdf-shortcut:active{filter:brightness(.92)}.pdf-shortcut:focus-visible{box-shadow:0 0 0 3px #9db8f5}.pdf-shortcut-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.pdf-shortcut .rh{position:absolute;width:30px;height:30px;z-index:1;touch-action:none}.pdf-shortcut .rh::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2px solid #2457b9;box-shadow:0 1px 3px #0006}.rh-nw{left:-15px;top:-15px;cursor:nwse-resize}.rh-ne{right:-15px;top:-15px;cursor:nesw-resize}.rh-sw{left:-15px;bottom:-15px;cursor:nesw-resize}.rh-se{right:-15px;bottom:-15px;cursor:nwse-resize}.page-wrap.drop-target{outline:3px dashed #3867d6;outline-offset:3px}.drag-ghost{position:fixed;z-index:200;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border:1px solid #234b9d;border-radius:8px;background:#2457b9;color:#fff;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 6px 18px #17223880;opacity:.92;pointer-events:none;overflow:hidden;text-overflow:ellipsis}body.dragging-shortcut,body.dragging-shortcut *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.statusbar{height:28px;flex:none;background:#f8f9fc;border-top:1px solid var(--line);padding:4px 12px;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.viewer{min-width:0;min-height:0;display:flex;flex-direction:column}.page-nav{background:#f8f9fc;border-bottom:1px solid var(--line);padding:8px 12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.page-nav input{width:62px;text-align:center;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:5px}.page-nav .spacer{flex:1}.page-nav .zoom-label{font-size:13px;font-weight:600;color:var(--accent);min-width:60px;min-height:40px;padding:5px 6px;text-align:center;border-style:dashed;border-color:#9db4e8;background:#f3f6ff}.stage-scroll{overflow:auto;min-height:0;flex:1;padding:18px 14px 38px;overscroll-behavior:contain;background:#dfe3eb;touch-action:pan-y}.empty{height:100%;min-height:300px;display:grid;place-items:center;text-align:center;color:#637087;padding:24px}.empty .inner{max-width:410px}.empty h1{font-size:22px;color:#273650;margin:0 0 8px}.empty p{line-height:1.7;font-size:14px}.empty button{margin:5px}.page-spread{display:flex;align-items:flex-start;justify-content:center;gap:12px;width:max-content;min-width:100%;margin:0 auto 20px}.page-wrap{position:relative;flex:none;margin:0;background:white;box-shadow:0 5px 22px #1d2c4530;touch-action:pan-y;overflow:hidden}.page-wrap canvas{position:absolute;inset:0;display:block}.page-wrap canvas.pdf-canvas{position:relative;inset:auto}.page-wrap canvas.ink-canvas{touch-action:pan-y}.stage-scroll.drawing,.stage-scroll.drawing .page-wrap,.stage-scroll.drawing .ink-canvas{touch-action:none}.page-shortcut-layer{position:absolute;inset:0;pointer-events:none;z-index:5}.pdf-shortcut{position:absolute;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #234b9d;border-radius:8px;background:#2457b9;color:#fff;font-weight:700;line-height:1;white-space:nowrap;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px #17223855;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}.pdf-shortcut:active{filter:brightness(.92)}.pdf-shortcut:focus-visible{box-shadow:0 0 0 3px #9db8f5}.pdf-shortcut-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}.pdf-shortcut .rh,.text-select .rh{position:absolute;width:30px;height:30px;z-index:1;touch-action:none}.pdf-shortcut .rh::after,.text-select .rh::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2px solid #2457b9;box-shadow:0 1px 3px #0006}.rh-nw{left:-15px;top:-15px;cursor:nwse-resize}.rh-ne{right:-15px;top:-15px;cursor:nesw-resize}.rh-sw{left:-15px;bottom:-15px;cursor:nesw-resize}.rh-se{right:-15px;bottom:-15px;cursor:nwse-resize}.page-wrap.drop-target{outline:3px dashed #3867d6;outline-offset:3px}.drag-ghost{position:fixed;z-index:200;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border:1px solid #234b9d;border-radius:8px;background:#2457b9;color:#fff;font-size:13px;font-weight:700;line-height:1;white-space:nowrap;box-shadow:0 6px 18px #17223880;opacity:.92;pointer-events:none;overflow:hidden;text-overflow:ellipsis}body.dragging-shortcut,body.dragging-shortcut *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.statusbar{height:28px;flex:none;background:#f8f9fc;border-top:1px solid var(--line);padding:4px 12px;font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
 .modal-backdrop{position:fixed;inset:0;background:#121c30a6;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:16px;padding:18px;width:min(430px,100%);box-shadow:0 18px 60px #0004}.modal h2{font-size:18px;margin:0 0 8px}.modal p{font-size:13px;line-height:1.5;color:var(--muted)}.modal label{display:block;font-size:13px;margin:10px 0 5px}.modal input,.modal textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}.modal textarea{min-height:90px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .toast{position:fixed;bottom:calc(22px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:#172238;color:#fff;padding:10px 15px;border-radius:999px;font-size:13px;box-shadow:0 4px 18px #0003;z-index:110;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
 #pdfFile,#projectFile{display:none}.install-note{font-size:12px;line-height:1.6;color:var(--muted)}
 @media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr)}.sidebar{position:fixed;z-index:30;top:calc(118px + var(--safe-top));bottom:var(--safe-bottom);left:0;width:min(340px,88vw);box-shadow:8px 0 26px #17223830;transform:translateX(-110%);transition:transform .2s}.sidebar.open{transform:translateX(0)}header .brand{font-size:14px}header .filename{max-width:24vw}.toolbar{padding:7px 9px}.stage-scroll{padding:12px 7px 30px}.page-nav{padding:7px}.page-nav button{padding:6px 9px}}
 @media(max-width:520px){header{gap:6px;padding:8px 9px}header button{font-size:12px;padding:5px 8px;min-height:36px}header .filename{display:none}.toolbar button{font-size:13px;padding:6px 9px}.page-nav{gap:5px}.page-nav button{font-size:12px}.page-nav .zoom-label{min-width:50px}}
+.text-select{position:absolute;z-index:6;border:1.5px dashed #2457b9;border-radius:5px;background:#3867d612;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.toolbar .arrow-btn{min-width:46px;font-size:19px;line-height:1;padding:6px 10px}
+.panel h2{margin:0}
+.panel-head{display:flex;align-items:center;gap:8px;width:100%;min-height:32px;margin:-4px 0 6px;padding:2px 3px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:14px;font-weight:700;color:#2b3852}
+.panel-head:active{transform:none;background:#f1f4fa}
+.panel-title{min-width:0}
+.panel-chev{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid #cbd2e0;border-radius:7px;background:#fff;color:#4a5876}
+.chev{width:13px;height:13px;transition:transform .15s}.chev.up{transform:rotate(-90deg)}.chev.down{transform:rotate(90deg)}.chev.left{transform:rotate(180deg)}
+.panel.collapsed .panel-head{margin-bottom:-4px}.panel.collapsed .panel-body{display:none}
+.sidebar-top{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+.sb-arrow{width:36px;min-height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;color:#4a5876;border-radius:9px}
+.sb-tab{display:none;position:fixed;left:0;top:50%;transform:translateY(-50%);width:26px;height:64px;min-height:0;padding:0;align-items:center;justify-content:center;border:1px solid #9db4e8;border-left:0;border-radius:0 12px 12px 0;background:#fff;color:var(--accent);box-shadow:3px 2px 10px #17223838;z-index:25}
+.sb-tab:active{transform:translateY(-50%)}body.sb-hidden .sb-tab{display:flex}
+@media(min-width:851px){.workspace.sb-collapsed{grid-template-columns:minmax(0,1fr)}.workspace.sb-collapsed .sidebar{display:none}}
 </style>
 </head>
 <body>
@@ -41,16 +55,16 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
   <div class="group">
     <button data-tool="select" class="active">閲覧</button><button data-tool="pen">ペン</button><button data-tool="highlight">マーカー</button><button data-tool="text">テキスト</button><button data-tool="eraser">消しゴム</button>
   </div>
-  <div class="group"><label class="hint" for="inkColor">色</label><input id="inkColor" class="color" type="color" value="#d12d36"><button id="undoBtn">元に戻す</button></div>
+  <div class="group"><label class="hint" for="inkColor">色</label><input id="inkColor" class="color" type="color" value="#d12d36"><button id="undoBtn" class="arrow-btn" type="button" aria-label="元に戻す" title="元に戻す">←</button><button id="redoBtn" class="arrow-btn" type="button" aria-label="戻した操作を復元" title="戻した操作を復元">→</button></div>
   <div class="group"><span class="hint">検索</span><div class="search-box"><input id="searchInput" placeholder="シナリオ内を検索"><button id="searchBtn">検索</button></div><button id="searchPrev">前</button><button id="searchNext">次</button></div>
 </div>
-<div class="workspace">
+<div class="workspace" id="workspace">
   <aside class="sidebar" id="sidebar">
-    <section class="panel"><h2>ページショートカット</h2><p class="sub">現在のページを登録。各項目をPDFのページ上へドラッグ＆ドロップすると、その位置にボタンを配置できます（配置後は四隅をドラッグしてサイズ変更）</p><button id="addShortcutBtn" style="width:100%;margin-bottom:8px">＋ 現在ページを登録</button><div id="shortcutList" class="shortcut-list"><span class="sub">まだ登録されていません</span></div></section>
-    <section class="panel"><h2>ページ一覧</h2><div id="pageList" class="page-list"><span class="sub">PDFを開くとページ一覧が表示されます</span></div></section>
-    <section class="panel"><h2>このページのメモ</h2><textarea id="pageMemo" class="memo" placeholder="このページの要点、NPC情報、判定、伏線など..."></textarea><div id="memoStatus" class="memo-status">ローカルに自動保存されます</div></section>
-    <section class="panel"><h2>検索結果</h2><div id="searchResults" class="search-results">検索語を入力して検索してください。</div></section>
-    <section class="panel"><h2>保存について</h2><p class="install-note">編集中のデータはこのiPadのブラウザー内に自動保存されます。別の端末へ移すときやバックアップには「保存」からプロジェクトファイルを作成してください。</p></section>
+    <div class="sidebar-top"><button id="sidebarCollapseBtn" class="sb-arrow" type="button" aria-label="左側の項目を隠す" title="左側を隠す"><svg class="chev left" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <section class="panel" data-panel="shortcuts"><h2><button class="panel-head" type="button" aria-expanded="true"><span class="panel-title">ページショートカット</span><span class="panel-chev"><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2><div class="panel-body"><button id="addShortcutBtn" style="width:100%;margin-bottom:8px">＋ 現在ページを登録</button><div id="shortcutList" class="shortcut-list"><span class="sub">まだ登録されていません</span></div></div></section>
+    <section class="panel" data-panel="pages"><h2><button class="panel-head" type="button" aria-expanded="true"><span class="panel-title">ページ一覧</span><span class="panel-chev"><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2><div class="panel-body"><div id="pageList" class="page-list"><span class="sub">PDFを開くとページ一覧が表示されます</span></div></div></section>
+    <section class="panel" data-panel="memo"><h2><button class="panel-head" type="button" aria-expanded="true"><span class="panel-title">このページのメモ</span><span class="panel-chev"><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2><div class="panel-body"><textarea id="pageMemo" class="memo" placeholder="このページの要点、NPC情報、判定、伏線など..."></textarea><div id="memoStatus" class="memo-status">ローカルに自動保存されます</div></div></section>
+    <section class="panel" data-panel="search"><h2><button class="panel-head" type="button" aria-expanded="true"><span class="panel-title">検索結果</span><span class="panel-chev"><svg class="chev up" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h2><div class="panel-body"><div id="searchResults" class="search-results">検索語を入力して検索してください。</div></div></section>
   </aside>
   <main class="viewer">
     <div class="page-nav">
@@ -66,15 +80,16 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
 <input id="pdfFile" type="file" accept="application/pdf,.pdf">
 <input id="projectFile" type="file" accept=".trpgproj,.json,application/json">
 <div id="modalBackdrop" class="modal-backdrop"><div class="modal"><h2 id="modalTitle">入力</h2><p id="modalDescription"></p><label id="modalLabel" for="modalInput">名前</label><input id="modalInput"><div class="modal-actions"><button id="modalCancel">キャンセル</button><button id="modalOK" class="primary">決定</button></div></div></div>
+<button id="sidebarOpenTab" class="sb-tab" type="button" aria-label="左側の項目を表示" title="左側を表示"><svg class="chev " viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
 <script type="module">
 import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 
-const APP_VERSION='1.0.6'; // ★更新するたびに数字を上げる（sw.jsのCACHE_NAMEも同じ数字に）。開いたままのアプリがこの数字の違いで更新を検知します
+const APP_VERSION='1.0.7'; // ★更新するたびに数字を上げる（sw.jsのCACHE_NAMEも同じ数字に）。開いたままのアプリがこの数字の違いで更新を検知します
 const $ = (id) => document.getElementById(id);
-const state = {pdfBytes:null,pdfName:'',pdfDoc:null,page:1,zoom:1,displayMode:'single',tool:'select',color:'#d12d36',annotations:{},shortcuts:[],placements:[],memos:{},undo:[],searchMatches:[],searchIndex:-1,renderTasks:[],saveTimer:null,dirty:false,modalResolve:null};
+const state = {pdfBytes:null,pdfName:'',pdfDoc:null,page:1,zoom:1,displayMode:'single',tool:'select',color:'#d12d36',annotations:{},shortcuts:[],placements:[],memos:{},undo:[],redo:[],textSel:null,searchMatches:[],searchIndex:-1,renderTasks:[],saveTimer:null,dirty:false,modalResolve:null};
 const DB_NAME='trpg-pdf-workspace-ipad', STORE='projects', DB_VERSION=1;
 let dbPromise;
 function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
@@ -87,7 +102,11 @@ function closeModal(value){$('modalBackdrop').classList.remove('show');if(state.
 $('modalCancel').onclick=()=>closeModal(null);$('modalOK').onclick=()=>closeModal($('modalInput').value.trim());$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop')&&Date.now()-(state.modalOpenedAt||0)>400)closeModal(null)});$('modalInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();closeModal($('modalInput').value.trim())}});
 function clone(obj){return JSON.parse(JSON.stringify(obj))}
 function currentAnnotations(pageNo=state.page){const key=String(pageNo);if(!state.annotations[key])state.annotations[key]=[];return state.annotations[key]}
-function snapshot(pageNo=state.page){state.undo.push({page:pageNo,items:clone(currentAnnotations(pageNo))});if(state.undo.length>50)state.undo.shift()}
+// 編集のたびに「編集前の状態」を履歴に積む。新しい編集をすると、戻った先より先の「復元(→)」は破棄される（枝分かれ）
+function snapshot(pageNo=state.page){const entry={page:pageNo,items:clone(currentAnnotations(pageNo))};if(state.redo.length)entry.redoBefore=state.redo;state.undo.push(entry);if(state.undo.length>50)state.undo.shift();state.redo=[];updateUndoRedoButtons()}
+// 直前に積んだ履歴を、編集がなかったことにして取り除く（2本指ズームで描きかけの線を破棄するときなど）。復元(→)も元の状態に戻す
+function dropLastSnapshot(pageNo){const last=state.undo[state.undo.length-1];if(last&&last.page===pageNo){state.undo.pop();state.redo=last.redoBefore||[];updateUndoRedoButtons();return true}return false}
+function updateUndoRedoButtons(){$('undoBtn').disabled=!state.undo.length;$('redoBtn').disabled=!state.redo.length}
 function scheduleSave(){state.dirty=true;$('saveStatus').textContent='保存中…';clearTimeout(state.saveTimer);state.saveTimer=setTimeout(async()=>{try{await persistLocal();$('saveStatus').textContent='このiPadに保存済み';state.dirty=false}catch(e){$('saveStatus').textContent='自動保存できません';console.error(e)}},600)}
 function projectObject(includePdf=true){return {format:'trpg-pdf-workspace',version:3,savedAt:new Date().toISOString(),pdfName:state.pdfName,pdfBase64:includePdf&&state.pdfBytes?bytesToBase64(state.pdfBytes):null,page:state.page,zoom:state.zoom,displayMode:state.displayMode,annotations:state.annotations,shortcuts:state.shortcuts,placements:state.placements,memos:state.memos}}
 async function persistLocal(){const data={...projectObject(false),pdfBlob:state.pdfBytes?new Blob([state.pdfBytes],{type:'application/pdf'}):null};await idbPut('autosave',data)}
@@ -95,7 +114,7 @@ function bytesToBase64(bytes){let s='';const step=0x8000;for(let i=0;i<bytes.len
 function base64ToBytes(str){const bin=atob(str);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function safeName(name){return (name||'TRPG_Scenario').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]/g,'_')}
-async function loadPdf(bytes,name,project={}){if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}})};state.pdfBytes=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);state.pdfName=name||'scenario.pdf';setStatus('PDFを読み込んでいます…');const loading=pdfjsLib.getDocument({data:state.pdfBytes.slice()});state.pdfDoc=await loading.promise;state.page=Math.min(Math.max(1,Number(project.page)||1),state.pdfDoc.numPages);state.zoom=Math.max(.20,Math.min(2.2,Number(project.zoom)||1));state.displayMode=project.displayMode==='double'?'double':'single';$('displayMode').value=state.displayMode;state.annotations=project.annotations||{};state.shortcuts=Array.isArray(project.shortcuts)?project.shortcuts:[];state.placements=Array.isArray(project.placements)?project.placements:[];normalizeShortcuts();state.memos=project.memos||{};state.undo=[];state.searchMatches=[];state.searchIndex=-1;$('filename').textContent=state.pdfName;$('pageNumber').value=state.page;$('pageTotal').textContent='/ '+state.pdfDoc.numPages;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderPageList();renderShortcuts();loadMemo();await renderPage();scheduleSave();setStatus(`${state.pdfDoc.numPages}ページを読み込みました`);}
+async function loadPdf(bytes,name,project={}){if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}})};state.pdfBytes=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);state.pdfName=name||'scenario.pdf';setStatus('PDFを読み込んでいます…');const loading=pdfjsLib.getDocument({data:state.pdfBytes.slice()});state.pdfDoc=await loading.promise;state.page=Math.min(Math.max(1,Number(project.page)||1),state.pdfDoc.numPages);state.zoom=Math.max(.20,Math.min(2.2,Number(project.zoom)||1));state.displayMode=project.displayMode==='double'?'double':'single';$('displayMode').value=state.displayMode;state.annotations=project.annotations||{};state.shortcuts=Array.isArray(project.shortcuts)?project.shortcuts:[];state.placements=Array.isArray(project.placements)?project.placements:[];normalizeShortcuts();state.memos=project.memos||{};state.undo=[];state.redo=[];state.textSel=null;updateUndoRedoButtons();state.searchMatches=[];state.searchIndex=-1;$('filename').textContent=state.pdfName;$('pageNumber').value=state.page;$('pageTotal').textContent='/ '+state.pdfDoc.numPages;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderPageList();renderShortcuts();loadMemo();await renderPage();scheduleSave();setStatus(`${state.pdfDoc.numPages}ページを読み込みました`);}
 function renderPageList(){const c=$('pageList');c.innerHTML='';if(!state.pdfDoc)return;for(let i=1;i<=state.pdfDoc.numPages;i++){const b=document.createElement('button');b.className='page-item'+(i===state.page?' current':'');b.textContent=i;b.onclick=()=>goToPage(i);c.appendChild(b)}}
 function renderShortcuts(){const c=$('shortcutList');c.innerHTML='';if(!state.shortcuts.length){c.innerHTML='<span class="sub">まだ登録されていません</span>';return}state.shortcuts.forEach((s,index)=>{const wrap=document.createElement('div');wrap.className='shortcut';wrap.dataset.id=s.id;wrap.title='ドラッグしてPDFのページ上に配置';const grip=document.createElement('span');grip.className='grip';grip.textContent='⠿';grip.setAttribute('aria-hidden','true');const jump=document.createElement('button');jump.className='jump';jump.textContent=`${s.name} · ${s.page}P`;jump.onclick=()=>goToPage(s.page);const edit=document.createElement('button');edit.className='mini';edit.title='名前を変更';edit.textContent='✎';edit.onclick=async()=>{const name=await ask('ショートカット名を変更','移動先ページは変更されません。PDF内に配置したボタンの表示名も変わります。','名前',s.name);if(name){s.name=name;renderShortcuts();refreshPlacedButtons();scheduleSave()}};const del=document.createElement('button');del.className='mini';del.title='削除';del.textContent='×';del.onclick=()=>{const n=state.placements.filter(p=>p.shortcutId===s.id).length;if(n&&!confirm(`「${s.name}」を削除します。\nPDF内に配置した${n}個のボタンも削除されます。`))return;state.shortcuts.splice(index,1);state.placements=state.placements.filter(p=>p.shortcutId!==s.id);renderShortcuts();refreshPlacedButtons();scheduleSave()};wrap.append(grip,jump,edit,del);bindShortcutDrag(wrap,s);c.appendChild(wrap)})}
 function loadMemo(){const memo=$('pageMemo');memo.value=state.memos[String(state.page)]||'';$('memoStatus').textContent='ページ '+state.page+' のメモ'}
@@ -256,7 +275,7 @@ function beginShortcutDrag(st){
  st.active=true;clearTimeout(st.timer);
  const g=document.createElement('div');g.className='drag-ghost';g.textContent=st.s.name;document.body.appendChild(g);st.ghost=g;
  document.body.classList.add('dragging-shortcut');
- if(window.matchMedia('(max-width:850px)').matches)$('sidebar').classList.remove('open'); // 狭い画面ではサイドバーを閉じてページ全体を見せる
+ if(narrowMQ.matches)setSidebar(false); // 狭い画面ではサイドバーを閉じてページ全体を見せる
  moveShortcutGhost(st);
 }
 function moveShortcutGhost(st){
@@ -360,9 +379,10 @@ function setupPinchZoom(){
 
 async function renderPage(){
  if(!state.pdfDoc)return;
- activeStroke=null;strokeInfo=null;pendingTap=null; // 描画のやり直しでDOMが入れ替わるため、操作中の状態を初期化
+ activeStroke=null;strokeInfo=null;pendingTap=null;textOp=null;lastTextTap=null; // 描画のやり直しでDOMが入れ替わるため、操作中の状態を初期化
  if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}});state.renderTasks=[]}
  const stage=$('stage');const count=state.displayMode==='double'?2:1;const available=Math.max(260,stage.clientWidth-34);const dpr=Math.min(2.5,window.devicePixelRatio||1);
+ if(state.textSel&&(state.textSel.page<state.page||state.textSel.page>=state.page+count))state.textSel=null; // 表示していないページの選択は解除
  const spread=document.createElement('div');spread.className='page-spread';stage.innerHTML='';stage.appendChild(spread);
  for(let offset=0;offset<count;offset++){
   const pageNo=state.page+offset;if(pageNo>state.pdfDoc.numPages)break;
@@ -372,7 +392,7 @@ async function renderPage(){
   const ink=document.createElement('canvas');ink.className='ink-canvas';ink.dataset.page=String(pageNo);ink.width=pdfCanvas.width;ink.height=pdfCanvas.height;ink.style.width=viewport.width+'px';ink.style.height=viewport.height+'px';wrap.append(pdfCanvas,ink);spread.appendChild(wrap);
   const ctx=pdfCanvas.getContext('2d',{alpha:false});const task=page.render({canvasContext:ctx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]});state.renderTasks.push(task);
   try{await task.promise}catch(e){if(e?.name!=='RenderingCancelledException')throw e}
-  const ictx=ink.getContext('2d');ictx.setTransform(dpr,0,0,dpr,0,0);drawAnnotations(ictx,viewport.width,viewport.height,pageNo);bindInk(ink,pageNo);renderPageShortcuts(wrap,pageNo);
+  const ictx=ink.getContext('2d');ictx.setTransform(dpr,0,0,dpr,0,0);drawAnnotations(ictx,viewport.width,viewport.height,pageNo);bindInk(ink,pageNo);renderPageShortcuts(wrap,pageNo);renderTextSelection(wrap,pageNo);
  }
  $('zoomLabel').textContent=Math.round(state.zoom*100)+'%';
 }
@@ -387,14 +407,14 @@ function cancelActiveStroke(){
  if(!activeStroke)return;
  const s=activeStroke,info=strokeInfo;activeStroke=null;strokeInfo=null;
  const list=currentAnnotations(s.pageNo),i=list.indexOf(s);if(i>=0)list.splice(i,1);
- const last=state.undo[state.undo.length-1];if(last&&last.page===s.pageNo)state.undo.pop(); // ストローク開始時に積んだ取り消し用データも戻す
+ dropLastSnapshot(s.pageNo); // ストローク開始時に積んだ履歴も戻す
  if(info&&info.canvas){try{info.canvas.releasePointerCapture(info.id)}catch{}if(info.canvas.isConnected)redrawInk(info.canvas,s.pageNo)}
 }
 window.addEventListener('pointerdown',e=>{
  if(e.pointerType!=='touch')return;
  if(e.isPrimary){touchPointers.clear();multiTouchGesture=false}
  touchPointers.add(e.pointerId);
- if(touchPointers.size>=2){multiTouchGesture=true;pendingTap=null;if(strokeInfo&&strokeInfo.type==='touch')cancelActiveStroke()} // 2本目の指が触れた＝ズーム。描きかけの線は破棄
+ if(touchPointers.size>=2){multiTouchGesture=true;pendingTap=null;cancelTextOp();if(strokeInfo&&strokeInfo.type==='touch')cancelActiveStroke()} // 2本目の指が触れた＝ズーム。描きかけの線は破棄
 },true);
 const releaseTouch=e=>{if(e.pointerType!=='touch')return;touchPointers.delete(e.pointerId);if(!touchPointers.size)multiTouchGesture=false};
 window.addEventListener('pointerup',releaseTouch,true);window.addEventListener('pointercancel',releaseTouch,true);
@@ -418,7 +438,7 @@ function bindInk(canvas,pageNo=state.page){
   if(pendingTap&&pendingTap.id===e.pointerId){
    const t=pendingTap;pendingTap=null;
    if(e.type==='pointerup'&&!multiTouchGesture){
-    if(t.tool==='text')addTextAt(t.p,t.pageNo);
+    if(t.tool==='text'){const idx=hitTestText(t.pageNo,t.p);if(idx>=0)handleTextTap(t.pageNo,idx,t.x,t.y);else if(state.textSel)clearTextSelection();else addTextAt(t.p,t.pageNo)} // 文字をタップ＝選択／ダブルタップ＝文字の修正／空白＝選択解除（選択がなければ新規追加）
     else{eraseAt(t.p,t.pageNo);redrawInk(canvas,t.pageNo);scheduleSave()}
    }
    return;
@@ -429,10 +449,127 @@ function bindInk(canvas,pageNo=state.page){
  canvas.onpointerup=finish;canvas.onpointercancel=finish;canvas.onlostpointercapture=finish;
 }
 async function addTextAt(p,pageNo=state.page){const text=await ask('PDFにテキストメモを追加','入力した内容をページ上に配置します。改行も使用できます。','メモ');if(text){snapshot(pageNo);currentAnnotations(pageNo).push({type:'text',x:p.x,y:p.y,text,color:state.color,size:.026});const canvas=document.querySelector(`.ink-canvas[data-page="${pageNo}"]`);if(canvas)redrawInk(canvas,pageNo);scheduleSave()}}
+/* ===== テキストの選択・移動・サイズ変更・文字の修正（テキストモード中） =====
+   ・文字をタップ → 選択（点線の枠と四隅のハンドルが出る）。枠をドラッグで移動、四隅のドラッグでサイズ変更
+   ・ダブルタップ → 入力済みの文字を修正
+   ・空白をタップ → 選択を解除（何も選択していなければ新しいテキストを追加） */
+let textMeasureCtx=null,textOp=null,lastTextTap=null;
+function textBox(item,W,H){ // テキストが占めるページ内の範囲(px)。drawAnnotationsの描画と同じ式
+ if(!textMeasureCtx)textMeasureCtx=document.createElement('canvas').getContext('2d');
+ const size=(item.size||.025)*W;
+ textMeasureCtx.font=`600 ${size}px -apple-system,BlinkMacSystemFont,sans-serif`;
+ const lines=String(item.text||'').split('\n');
+ let w=0;for(const l of lines)w=Math.max(w,textMeasureCtx.measureText(l).width);
+ return {left:item.x*W,top:item.y*H-size*.92,width:Math.max(w,size*.6),height:size*(1.2+1.25*(lines.length-1)),size};
+}
+const inkCanvasOf=pageNo=>document.querySelector(`.ink-canvas[data-page="${pageNo}"]`);
+const wrapOf=pageNo=>document.querySelector(`.page-wrap[data-page="${pageNo}"]`);
+function hitTestText(pageNo,p){
+ const canvas=inkCanvasOf(pageNo);if(!canvas)return -1;
+ const W=canvas.clientWidth,H=canvas.clientHeight,px=p.x*W,py=p.y*H,pad=12; // 指で押しやすいよう少し広めに判定
+ const items=currentAnnotations(pageNo);
+ for(let i=items.length-1;i>=0;i--){
+  const it=items[i];if(it.type!=='text')continue;
+  const b=textBox(it,W,H);
+  if(px>=b.left-pad&&px<=b.left+b.width+pad&&py>=b.top-pad&&py<=b.top+b.height+pad)return i;
+ }
+ return -1;
+}
+function cancelTextOp(){ // 2本指ズームなどでテキストの移動／サイズ変更を中断し、元に戻す
+ const op=textOp;if(!op)return;textOp=null;
+ op.item.x=op.kind==='move'?op.ox:op.x0;op.item.y=op.kind==='move'?op.oy:op.y0;
+ if(op.kind==='resize')op.item.size=op.size0;
+ if(op.snapped)dropLastSnapshot(op.pageNo);
+ if(op.el.isConnected)op.refresh();
+}
+function clearTextSelection(){cancelTextOp();state.textSel=null;document.querySelectorAll('.text-select').forEach(e=>e.remove())}
+function selectText(pageNo,index){state.textSel={page:pageNo,index};const w=wrapOf(pageNo);if(w)renderTextSelection(w,pageNo)}
+function handleTextTap(pageNo,index,x,y){
+ const now=Date.now(),t=lastTextTap;
+ if(t&&t.page===pageNo&&t.index===index&&now-t.t<450&&Math.hypot(x-t.x,y-t.y)<40){lastTextTap=null;editTextItem(pageNo,index);return} // ダブルタップ
+ lastTextTap={page:pageNo,index,t:now,x,y};
+ if(!state.textSel||state.textSel.page!==pageNo||state.textSel.index!==index)selectText(pageNo,index);
+}
+async function editTextItem(pageNo,index){
+ const item=currentAnnotations(pageNo)[index];if(!item||item.type!=='text')return;
+ const text=await ask('テキストを修正','文字を修正して「決定」を押してください。','テキスト',item.text||'');
+ if(!text||text===item.text||currentAnnotations(pageNo)[index]!==item)return;
+ snapshot(pageNo);item.text=text;
+ const canvas=inkCanvasOf(pageNo);if(canvas)redrawInk(canvas,pageNo);
+ const wrap=wrapOf(pageNo);if(wrap)renderTextSelection(wrap,pageNo);
+ scheduleSave();
+}
+function renderTextSelection(wrap,pageNo){
+ wrap.querySelectorAll('.text-select').forEach(e=>e.remove());
+ const sel=state.textSel;if(!sel||sel.page!==pageNo)return;
+ const index=sel.index,item=currentAnnotations(pageNo)[index];
+ if(!item||item.type!=='text'){state.textSel=null;return}
+ const el=document.createElement('div');el.className='text-select';
+ ['nw','ne','sw','se'].forEach(c=>{const h=document.createElement('span');h.className='rh rh-'+c;h.dataset.corner=c;el.appendChild(h)});
+ const canvas=wrap.querySelector('.ink-canvas'),PAD=5;
+ const layout=()=>{const b=textBox(item,wrap.offsetWidth,wrap.offsetHeight);el.style.left=(b.left-PAD)+'px';el.style.top=(b.top-PAD)+'px';el.style.width=(b.width+PAD*2)+'px';el.style.height=(b.height+PAD*2)+'px'};
+ const refresh=()=>{if(canvas)redrawInk(canvas,pageNo);layout()};
+ layout();
+ // --- 枠をドラッグ＝移動（動かさずに離した＝タップ） ---
+ el.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.rh'))return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  if(e.pointerType==='touch'&&multiTouchGesture)return;
+  if(textOp)return;
+  textOp={kind:'move',id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:item.x,oy:item.y,moved:false,snapped:false,pageNo,item,refresh,el};
+  try{el.setPointerCapture(e.pointerId)}catch{}
+ });
+ el.addEventListener('pointermove',e=>{
+  const op=textOp;if(!op||op.kind!=='move'||op.id!==e.pointerId||op.el!==el)return;
+  if(multiTouchGesture&&e.pointerType==='touch'){cancelTextOp();return}
+  const dx=e.clientX-op.sx,dy=e.clientY-op.sy;
+  if(!op.moved){if(Math.abs(dx)+Math.abs(dy)<=4)return;op.moved=true;snapshot(pageNo);op.snapped=true}
+  const W=wrap.offsetWidth,H=wrap.offsetHeight,b=textBox(item,W,H);
+  const left=clampNum(op.ox*W+dx,0,W-b.width),top=clampNum(op.oy*H-b.size*.92+dy,0,H-b.height);
+  item.x=left/W;item.y=(top+b.size*.92)/H;refresh();
+ });
+ const endMove=(e,cancelled)=>{
+  const op=textOp;if(!op||op.kind!=='move'||op.id!==e.pointerId||op.el!==el)return;
+  textOp=null;
+  if(op.moved)scheduleSave();else if(!cancelled)handleTextTap(pageNo,index,e.clientX,e.clientY);
+ };
+ el.addEventListener('pointerup',e=>endMove(e,false));el.addEventListener('pointercancel',e=>endMove(e,true));
+ // --- 四隅をドラッグ＝サイズ変更（対角の角を固定し、縦横比そのままで拡大縮小） ---
+ el.querySelectorAll('.rh').forEach(h=>{
+  const sx=h.dataset.corner.includes('e')?1:-1,sy=h.dataset.corner.includes('s')?1:-1;
+  h.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='mouse'&&e.button!==0)return;
+   e.preventDefault();e.stopPropagation();
+   if(e.pointerType==='touch'&&multiTouchGesture)return;
+   if(textOp)return;
+   const W=wrap.offsetWidth,H=wrap.offsetHeight,r=wrap.getBoundingClientRect(),b=textBox(item,W,H);
+   const cx=sx>0?b.left+b.width:b.left,cy=sy>0?b.top+b.height:b.top;   // つかんだ角
+   const fx=sx>0?b.left:b.left+b.width,fy=sy>0?b.top:b.top+b.height;   // 固定する角（対角）
+   textOp={kind:'resize',id:e.pointerId,h,fx,fy,dx:cx-fx,dy:cy-fy,offX:(e.clientX-r.left)-cx,offY:(e.clientY-r.top)-cy,L:b.left,T:b.top,size0:item.size||.025,x0:item.x,y0:item.y,moved:false,snapped:false,pageNo,item,refresh,el};
+   try{h.setPointerCapture(e.pointerId)}catch{}
+  });
+  h.addEventListener('pointermove',e=>{
+   const op=textOp;if(!op||op.kind!=='resize'||op.id!==e.pointerId||op.h!==h)return;
+   if(multiTouchGesture&&e.pointerType==='touch'){cancelTextOp();return}
+   const r=wrap.getBoundingClientRect(),W=wrap.offsetWidth,H=wrap.offsetHeight;
+   const vx=(e.clientX-r.left)-op.offX-op.fx,vy=(e.clientY-r.top)-op.offY-op.fy;
+   let k=(vx*op.dx+vy*op.dy)/(op.dx*op.dx+op.dy*op.dy);            // 対角方向への伸縮率
+   const size=Math.max(.008,Math.min(.25,op.size0*k));k=size/op.size0;
+   if(!op.moved){if(Math.abs(k-1)<.01)return;op.moved=true;snapshot(pageNo);op.snapped=true}
+   item.size=size;
+   const L=op.fx-(op.fx-op.L)*k,T=op.fy-(op.fy-op.T)*k;
+   item.x=L/W;item.y=(T+size*W*.92)/H;refresh();
+  });
+  const endResize=e=>{const op=textOp;if(!op||op.kind!=='resize'||op.id!==e.pointerId||op.h!==h)return;textOp=null;if(op.moved)scheduleSave()};
+  h.addEventListener('pointerup',endResize);h.addEventListener('pointercancel',endResize);
+ });
+ wrap.appendChild(el);
+}
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function eraseAt(p,pageNo=state.page){const items=currentAnnotations(pageNo);let best=-1,bestD=.035;items.forEach((item,i)=>{let d=1;if(item.type==='text')d=distance(p,{x:item.x,y:item.y});else if(item.points?.length){d=Math.min(...item.points.map(pt=>distance(p,pt)))}if(d<bestD){bestD=d;best=i}});if(best>=0){snapshot(pageNo);items.splice(best,1);toast('注釈を消しました')}}
 async function addShortcut(){if(!state.pdfDoc){toast('先にPDFを開いてください');return}const name=await ask('ページショートカットを登録','例：導入、NPC一覧、クライマックス','ショートカット名',`ページ ${state.page}`);if(!name)return;state.shortcuts.push({id:newId('s'),name,page:state.page});renderShortcuts();scheduleSave()}
-$('pageMemo').addEventListener('input',()=>{state.memos[String(state.page)]=$('pageMemo').value;$('memoStatus').textContent='変更を保存中…';scheduleSave()});
+$('pageMemo').addEventListener('input',()=>{state.memos[String(state.page)]=$('pageMemo').value;scheduleSave()});
 async function openPdfPicker(){ $('pdfFile').click() }
 $('pdfFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadPdf(new Uint8Array(await file.arrayBuffer()),file.name);toast('PDFを読み込みました')}catch(err){console.error(err);alert('PDFを読み込めませんでした。\n'+err.message)}e.target.value='' });
 $('openPdfBtn').onclick=openPdfPicker;$('emptyOpenBtn').onclick=openPdfPicker;$('openProjectBtn').onclick=()=>$('projectFile').click();
@@ -454,10 +591,49 @@ $('zoomLabel').onclick=async()=>{
 };
 setupPinchZoom();
 $('displayMode').onchange=async e=>{state.displayMode=e.target.value==='double'?'double':'single';await renderPage();scheduleSave();toast(state.displayMode==='double'?'2ページ表示に変更しました':'1ページ表示に変更しました')};
-$('undoBtn').onclick=undo;function undo(){const last=state.undo.pop();if(!last){toast('取り消せる操作がありません');return}state.annotations[String(last.page)]=last.items;const c=document.querySelector(`.ink-canvas[data-page="${last.page}"]`);if(c)redrawInk(c,last.page);scheduleSave();toast('直前の注釈を取り消しました')}
-function setTool(tool){state.tool=tool;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));const stage=$('stage');stage.classList.toggle('drawing',tool==='pen'||tool==='highlight'||tool==='eraser'||tool==='text');document.querySelectorAll('.ink-canvas').forEach(canvas=>canvas.style.touchAction=tool==='select'?'pan-y':'none');setStatus(({select:'閲覧モード：PDFをスクロールできます',pen:'ペン：Apple Pencilまたは指で描画',highlight:'マーカー：ドラッグしてハイライト',text:'テキスト：配置したい場所をタップ',eraser:'消しゴム：注釈の近くをタップ'})[tool])}
+$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
+function applyHistory(entry,from,to){ // from: 取り出した履歴 / to: 反対側の履歴（現在の状態を積む）
+ clearTextSelection();
+ to.push({page:entry.page,items:clone(currentAnnotations(entry.page))});if(to.length>50)to.shift();
+ state.annotations[String(entry.page)]=entry.items;
+ const c=document.querySelector(`.ink-canvas[data-page="${entry.page}"]`);if(c)redrawInk(c,entry.page);
+ updateUndoRedoButtons();scheduleSave();
+}
+function undo(){const last=state.undo.pop();if(!last){toast('取り消せる操作がありません');return}applyHistory(last,state.undo,state.redo);updateUndoRedoButtons();toast('直前の注釈を取り消しました')}
+function redo(){const next=state.redo.pop();if(!next){toast('復元できる操作がありません');return}applyHistory(next,state.redo,state.undo);updateUndoRedoButtons();toast('取り消した操作を復元しました')}
+function setTool(tool){state.tool=tool;if(tool!=='text')clearTextSelection();document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));const stage=$('stage');stage.classList.toggle('drawing',tool==='pen'||tool==='highlight'||tool==='eraser'||tool==='text');document.querySelectorAll('.ink-canvas').forEach(canvas=>canvas.style.touchAction=tool==='select'?'pan-y':'none');setStatus(({select:'閲覧モード：PDFをスクロールできます',pen:'ペン：Apple Pencilまたは指で描画',highlight:'マーカー：ドラッグしてハイライト',text:'テキスト：空白をタップで追加／文字をタップで選択（移動・サイズ変更）／ダブルタップで文字を修正',eraser:'消しゴム：注釈の近くをタップ'})[tool])}
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));$('inkColor').oninput=e=>state.color=e.target.value;
-$('sidebarToggle').onclick=()=> $('sidebar').classList.toggle('open');
+/* ===== 左側の項目：各項目の開閉／左側全体の表示・非表示 ===== */
+const UI_KEY='trpg-pdf-workspace-ui';
+let ui={};try{ui=JSON.parse(localStorage.getItem(UI_KEY))||{}}catch{}
+if(!ui.panels||typeof ui.panels!=='object')ui.panels={};
+const saveUi=()=>{try{localStorage.setItem(UI_KEY,JSON.stringify(ui))}catch{}};
+function setupPanels(){
+ document.querySelectorAll('.panel[data-panel]').forEach(panel=>{
+  const id=panel.dataset.panel,head=panel.querySelector('.panel-head'),chev=panel.querySelector('.chev');
+  const apply=collapsed=>{panel.classList.toggle('collapsed',collapsed);head.setAttribute('aria-expanded',String(!collapsed));chev.setAttribute('class','chev '+(collapsed?'down':'up'))};
+  apply(!!ui.panels[id]);
+  head.onclick=()=>{const collapsed=!panel.classList.contains('collapsed');apply(collapsed);ui.panels[id]=collapsed;saveUi()};
+ });
+}
+const narrowMQ=window.matchMedia('(max-width:850px)');
+function sidebarVisible(){return narrowMQ.matches?$('sidebar').classList.contains('open'):!$('workspace').classList.contains('sb-collapsed')}
+function syncSidebarUI(){document.body.classList.toggle('sb-hidden',!sidebarVisible())}
+function setSidebar(show){
+ if(narrowMQ.matches)$('sidebar').classList.toggle('open',show); // 狭い画面：左から出てくる表示
+ else{ // 広い画面：隠した分の幅はPDF表示に使う
+  $('workspace').classList.toggle('sb-collapsed',!show);ui.sidebarCollapsed=!show;saveUi();
+  if(state.pdfDoc){clearTimeout(renderPage.timer);renderPage.timer=setTimeout(()=>renderPage().catch(console.error),30)}
+ }
+ syncSidebarUI();
+}
+$('sidebarToggle').onclick=()=>setSidebar(!sidebarVisible());
+$('sidebarCollapseBtn').onclick=()=>setSidebar(false);
+$('sidebarOpenTab').onclick=()=>setSidebar(true);
+if(narrowMQ.addEventListener)narrowMQ.addEventListener('change',syncSidebarUI);
+setupPanels();
+if(!narrowMQ.matches&&ui.sidebarCollapsed)$('workspace').classList.add('sb-collapsed');
+syncSidebarUI();updateUndoRedoButtons();
 async function searchPdf(){
  if(!state.pdfDoc){toast('先にPDFを開いてください');return}const q=$('searchInput').value.trim().toLocaleLowerCase();if(!q)return;const matches=[];setStatus('PDF内を検索しています…');
  for(let i=1;i<=state.pdfDoc.numPages;i++){const pg=await state.pdfDoc.getPage(i);const content=await pg.getTextContent();const text=content.items.map(x=>x.str||'').join(' ').toLocaleLowerCase();if(text.includes(q))matches.push(i)}
