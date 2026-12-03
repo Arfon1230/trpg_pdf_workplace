@@ -38,15 +38,25 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
 .sb-tab{display:none;position:fixed;left:0;top:50%;transform:translateY(-50%);width:26px;height:64px;min-height:0;padding:0;align-items:center;justify-content:center;border:1px solid #9db4e8;border-left:0;border-radius:0 12px 12px 0;background:#fff;color:var(--accent);box-shadow:3px 2px 10px #17223838;z-index:25}
 .sb-tab:active{transform:translateY(-50%)}body.sb-hidden .sb-tab{display:flex}
 @media(min-width:851px){.workspace.sb-collapsed{grid-template-columns:minmax(0,1fr)}.workspace.sb-collapsed .sidebar{display:none}}
+button[hidden]{display:none!important}
+.danger-text{color:#d12d36;font-weight:700}
+.popup-backdrop{position:fixed;inset:0;z-index:90;background:transparent}
+.eraser-popup{position:fixed;z-index:91;width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;box-shadow:0 10px 30px #17223850}
+.eraser-popup .ep-title{font-size:12px;color:var(--muted);margin-bottom:4px}
+.eraser-popup .ep-row{display:flex;align-items:center;gap:10px}
+.eraser-popup input[type=range]{flex:1;min-width:0;padding:0;border:0;min-height:32px;background:transparent}
+.eraser-popup output{min-width:44px;text-align:right;font-weight:700;font-size:14px;color:var(--accent)}
+.eraser-popup[hidden],.popup-backdrop[hidden]{display:none}
+.eraser-ring{position:fixed;z-index:80;pointer-events:none;border:1.5px solid #d12d36;background:#d12d3614;border-radius:50%;transform:translate(-50%,-50%)}
+[data-tool="eraser"],.page-wrap{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
   <div class="brand">TRPG PDF Workspace</div>
-  <button id="sidebarToggle">目次・メモ</button>
   <button id="openPdfBtn" class="primary">PDFを開く</button>
-  <button id="openProjectBtn">プロジェクト</button>
+  <button id="openProjectBtn" class="primary">プロジェクトを開く</button>
   <button id="saveBtn">保存</button>
   <button id="exportBtn">書き出し</button>
   <div id="filename" class="filename">PDF未読込</div>
@@ -56,7 +66,7 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
     <button data-tool="select" class="active">閲覧</button><button data-tool="pen">ペン</button><button data-tool="highlight">マーカー</button><button data-tool="text">テキスト</button><button data-tool="eraser">消しゴム</button>
   </div>
   <div class="group"><label class="hint" for="inkColor">色</label><input id="inkColor" class="color" type="color" value="#d12d36"><button id="undoBtn" class="arrow-btn" type="button" aria-label="元に戻す" title="元に戻す">←</button><button id="redoBtn" class="arrow-btn" type="button" aria-label="戻した操作を復元" title="戻した操作を復元">→</button></div>
-  <div class="group"><span class="hint">検索</span><div class="search-box"><input id="searchInput" placeholder="シナリオ内を検索"><button id="searchBtn">検索</button></div><button id="searchPrev">前</button><button id="searchNext">次</button></div>
+  <div class="group"><span class="hint">検索</span><div class="search-box"><input id="searchInput" placeholder="シナリオ内を検索"><button id="searchBtn">検索</button></div><button id="searchPrev" hidden>前</button><button id="searchNext" hidden>次</button></div>
 </div>
 <div class="workspace" id="workspace">
   <aside class="sidebar" id="sidebar">
@@ -68,7 +78,7 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
   </aside>
   <main class="viewer">
     <div class="page-nav">
-      <button id="prevPage">◀ 前へ</button><button id="nextPage">次へ ▶</button><span class="hint">ページ</span><input id="pageNumber" type="number" min="1" value="-" aria-label="ページ番号"><span id="pageTotal" class="hint">/ -</span><button id="goPage">移動</button><div class="spacer"></div><button id="zoomOut" aria-label="5%縮小">−</button><button id="zoomLabel" class="zoom-label" type="button" title="タップして表示サイズ（％）を入力" aria-label="表示サイズを数値で入力">100%</button><button id="zoomIn" aria-label="5%拡大">＋</button><label class="hint" for="displayMode">表示</label><select id="displayMode" aria-label="ページ表示" style="min-height:40px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:#fff;color:#22304a"><option value="single">1ページ</option><option value="double">2ページ</option></select><button id="fitBtn">幅に合わせる</button>
+      <button id="prevPage">◀ 前へ</button><button id="nextPage">次へ ▶</button><span class="hint">ページ</span><input id="pageNumber" type="number" min="1" value="-" aria-label="ページ番号"><span id="pageTotal" class="hint">/ -</span><button id="goPage">移動</button><div class="spacer"></div><button id="zoomOut" aria-label="5%縮小">−</button><button id="zoomLabel" class="zoom-label" type="button" title="タップして表示サイズ（％）を入力" aria-label="表示サイズを数値で入力">100%</button><button id="zoomIn" aria-label="5%拡大">＋</button><label class="hint" for="displayMode">表示</label><select id="displayMode" aria-label="ページ表示" style="min-height:40px;border:1px solid var(--line);border-radius:9px;padding:5px 8px;background:#fff;color:#22304a"><option value="single">1ページ</option><option value="double">2ページ</option></select><button id="fitBtn">横に合わせる</button><button id="fitHeightBtn">縦に合わせる</button>
     </div>
     <div id="stage" class="stage-scroll">
       <div class="empty"><div class="inner"><h1>TRPG PDF Workspace</h1><p>TRPGシナリオPDFを読み込み、Apple Pencilや指で注釈を書き込めます。ページショートカット、ページ別メモ、プロジェクト保存にも対応しています。</p><button id="emptyOpenBtn" class="primary">PDFを選択</button><p class="install-note">iPadではSafariの共有メニューから「ホーム画面に追加」すると、アプリのように起動できます。</p></div></div>
@@ -81,13 +91,16 @@ header{background:var(--navy);color:white;padding:10px 14px;display:flex;gap:10p
 <input id="projectFile" type="file" accept=".trpgproj,.json,application/json">
 <div id="modalBackdrop" class="modal-backdrop"><div class="modal"><h2 id="modalTitle">入力</h2><p id="modalDescription"></p><label id="modalLabel" for="modalInput">名前</label><input id="modalInput"><div class="modal-actions"><button id="modalCancel">キャンセル</button><button id="modalOK" class="primary">決定</button></div></div></div>
 <button id="sidebarOpenTab" class="sb-tab" type="button" aria-label="左側の項目を表示" title="左側を表示"><svg class="chev " viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 5 16 12 9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="confirmBackdrop" class="modal-backdrop"><div class="modal"><h2 id="confirmTitle">削除しますか？</h2><p id="confirmMessage"></p><div class="modal-actions"><button id="confirmCancel" type="button">キャンセル</button><button id="confirmOK" type="button" class="danger-text">削除</button></div></div></div>
+<div id="eraserPopupBackdrop" class="popup-backdrop" hidden></div>
+<div id="eraserPopup" class="eraser-popup" hidden role="dialog" aria-label="消しゴムの判定サイズ"><div class="ep-title">消しゴムの判定サイズ</div><div class="ep-row"><input id="eraserSize" type="range" min="1" max="100" step="1" value="30" aria-label="消しゴムの判定サイズ（％）"><output id="eraserSizeVal">30%</output></div></div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
 <script type="module">
 import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs';
 
-const APP_VERSION='1.0.7'; // ★更新するたびに数字を上げる（sw.jsのCACHE_NAMEも同じ数字に）。開いたままのアプリがこの数字の違いで更新を検知します
+const APP_VERSION='1.0.8'; // ★更新するたびに数字を上げる（sw.jsのCACHE_NAMEも同じ数字に）。開いたままのアプリがこの数字の違いで更新を検知します
 const $ = (id) => document.getElementById(id);
 const state = {pdfBytes:null,pdfName:'',pdfDoc:null,page:1,zoom:1,displayMode:'single',tool:'select',color:'#d12d36',annotations:{},shortcuts:[],placements:[],memos:{},undo:[],redo:[],textSel:null,searchMatches:[],searchIndex:-1,renderTasks:[],saveTimer:null,dirty:false,modalResolve:null};
 const DB_NAME='trpg-pdf-workspace-ipad', STORE='projects', DB_VERSION=1;
@@ -95,6 +108,20 @@ let dbPromise;
 function openDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE)};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
 async function idbPut(key,value){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(value,key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 async function idbGet(key){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly');const r=tx.objectStore(STORE).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+// 長押しでポップを開いた場合、指を離したときに発生するクリックが、ポップ上のボタンや背面に届いて誤作動するのを防ぐ
+let clickGuardUntil=0;
+function guardClicksUntilRelease(pointerId){
+ clickGuardUntil=Infinity;
+ const cleanup=()=>{window.removeEventListener('pointerup',done,true);window.removeEventListener('pointercancel',done,true);window.removeEventListener('pointerdown',other,true)};
+ const done=e=>{if(e.pointerId!==pointerId)return;cleanup();clickGuardUntil=Date.now()+300};
+ const other=e=>{if(e.pointerId===pointerId)return;cleanup();clickGuardUntil=0}; // 別の指で新しく触れた＝意図した操作なので、すぐ有効に戻す
+ window.addEventListener('pointerup',done,true);window.addEventListener('pointercancel',done,true);window.addEventListener('pointerdown',other,true);
+}
+function confirmDialog(title,message,okLabel='削除',pointerId=null){return new Promise(resolve=>{if(pointerId!=null)guardClicksUntilRelease(pointerId);state.confirmResolve=resolve;state.confirmOpenedAt=Date.now();$('confirmTitle').textContent=title;$('confirmMessage').textContent=message;$('confirmOK').textContent=okLabel;$('confirmBackdrop').classList.add('show')})}
+function closeConfirm(v){$('confirmBackdrop').classList.remove('show');if(state.confirmResolve){state.confirmResolve(v);state.confirmResolve=null}}
+$('confirmCancel').onclick=()=>{if(Date.now()<clickGuardUntil)return;closeConfirm(false)};
+$('confirmOK').onclick=()=>{if(Date.now()<clickGuardUntil||Date.now()-(state.confirmOpenedAt||0)<350)return;closeConfirm(true)}; // 長押しの指を離した勢いで押されないように
+$('confirmBackdrop').addEventListener('click',e=>{if(e.target===$('confirmBackdrop')&&Date.now()>=clickGuardUntil&&Date.now()-(state.confirmOpenedAt||0)>400)closeConfirm(false)});
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
 function setStatus(msg){$('statusText').textContent=msg}
 function ask(title,description,label,initial='',opts={}){return new Promise(resolve=>{state.modalResolve=resolve;state.modalOpenedAt=Date.now();$('modalInput').inputMode=opts.inputMode||'';$('modalTitle').textContent=title;$('modalDescription').textContent=description||'';$('modalLabel').textContent=label||'入力';$('modalInput').value=initial;$('modalBackdrop').classList.add('show');setTimeout(()=>$('modalInput').focus(),50)})}
@@ -114,7 +141,7 @@ function bytesToBase64(bytes){let s='';const step=0x8000;for(let i=0;i<bytes.len
 function base64ToBytes(str){const bin=atob(str);const out=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 function safeName(name){return (name||'TRPG_Scenario').replace(/\.pdf$/i,'').replace(/[\\/:*?"<>|]/g,'_')}
-async function loadPdf(bytes,name,project={}){if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}})};state.pdfBytes=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);state.pdfName=name||'scenario.pdf';setStatus('PDFを読み込んでいます…');const loading=pdfjsLib.getDocument({data:state.pdfBytes.slice()});state.pdfDoc=await loading.promise;state.page=Math.min(Math.max(1,Number(project.page)||1),state.pdfDoc.numPages);state.zoom=Math.max(.20,Math.min(2.2,Number(project.zoom)||1));state.displayMode=project.displayMode==='double'?'double':'single';$('displayMode').value=state.displayMode;state.annotations=project.annotations||{};state.shortcuts=Array.isArray(project.shortcuts)?project.shortcuts:[];state.placements=Array.isArray(project.placements)?project.placements:[];normalizeShortcuts();state.memos=project.memos||{};state.undo=[];state.redo=[];state.textSel=null;updateUndoRedoButtons();state.searchMatches=[];state.searchIndex=-1;$('filename').textContent=state.pdfName;$('pageNumber').value=state.page;$('pageTotal').textContent='/ '+state.pdfDoc.numPages;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderPageList();renderShortcuts();loadMemo();await renderPage();scheduleSave();setStatus(`${state.pdfDoc.numPages}ページを読み込みました`);}
+async function loadPdf(bytes,name,project={}){if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}})};state.pdfBytes=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);state.pdfName=name||'scenario.pdf';setStatus('PDFを読み込んでいます…');const loading=pdfjsLib.getDocument({data:state.pdfBytes.slice()});state.pdfDoc=await loading.promise;state.page=Math.min(Math.max(1,Number(project.page)||1),state.pdfDoc.numPages);state.zoom=Math.max(.20,Math.min(2.2,Number(project.zoom)||1));state.displayMode=project.displayMode==='double'?'double':'single';$('displayMode').value=state.displayMode;state.annotations=project.annotations||{};state.shortcuts=Array.isArray(project.shortcuts)?project.shortcuts:[];state.placements=Array.isArray(project.placements)?project.placements:[];normalizeShortcuts();state.memos=project.memos||{};state.undo=[];state.redo=[];state.textSel=null;updateUndoRedoButtons();state.searchMatches=[];state.searchIndex=-1;updateSearchNav();$('filename').textContent=state.pdfName;$('pageNumber').value=state.page;$('pageTotal').textContent='/ '+state.pdfDoc.numPages;$('zoomLabel').textContent=Math.round(state.zoom*100)+'%';renderPageList();renderShortcuts();loadMemo();await renderPage();scheduleSave();setStatus(`${state.pdfDoc.numPages}ページを読み込みました`);}
 function renderPageList(){const c=$('pageList');c.innerHTML='';if(!state.pdfDoc)return;for(let i=1;i<=state.pdfDoc.numPages;i++){const b=document.createElement('button');b.className='page-item'+(i===state.page?' current':'');b.textContent=i;b.onclick=()=>goToPage(i);c.appendChild(b)}}
 function renderShortcuts(){const c=$('shortcutList');c.innerHTML='';if(!state.shortcuts.length){c.innerHTML='<span class="sub">まだ登録されていません</span>';return}state.shortcuts.forEach((s,index)=>{const wrap=document.createElement('div');wrap.className='shortcut';wrap.dataset.id=s.id;wrap.title='ドラッグしてPDFのページ上に配置';const grip=document.createElement('span');grip.className='grip';grip.textContent='⠿';grip.setAttribute('aria-hidden','true');const jump=document.createElement('button');jump.className='jump';jump.textContent=`${s.name} · ${s.page}P`;jump.onclick=()=>goToPage(s.page);const edit=document.createElement('button');edit.className='mini';edit.title='名前を変更';edit.textContent='✎';edit.onclick=async()=>{const name=await ask('ショートカット名を変更','移動先ページは変更されません。PDF内に配置したボタンの表示名も変わります。','名前',s.name);if(name){s.name=name;renderShortcuts();refreshPlacedButtons();scheduleSave()}};const del=document.createElement('button');del.className='mini';del.title='削除';del.textContent='×';del.onclick=()=>{const n=state.placements.filter(p=>p.shortcutId===s.id).length;if(n&&!confirm(`「${s.name}」を削除します。\nPDF内に配置した${n}個のボタンも削除されます。`))return;state.shortcuts.splice(index,1);state.placements=state.placements.filter(p=>p.shortcutId!==s.id);renderShortcuts();refreshPlacedButtons();scheduleSave()};wrap.append(grip,jump,edit,del);bindShortcutDrag(wrap,s);c.appendChild(wrap)})}
 function loadMemo(){const memo=$('pageMemo');memo.value=state.memos[String(state.page)]||'';$('memoStatus').textContent='ページ '+state.page+' のメモ'}
@@ -347,7 +374,7 @@ function setupPinchZoom(){
   if(f.length!==2)return;
   // ペン／マーカー／テキスト／消しゴムのどのツールでも、2本指はズーム操作として扱う
   if(strokeInfo&&strokeInfo.type==='touch')cancelActiveStroke();
-  pendingTap=null;
+  cancelPendingTap();cancelEraseOp();
   pinchState={ids:[f[0].identifier,f[1].identifier],startDistance:dist(f[0],f[1]),startZoom:state.zoom};
   const spread=stage.querySelector('.page-spread');
   if(spread){spread.style.transformOrigin='center top';spread.style.transition='none'}
@@ -379,7 +406,7 @@ function setupPinchZoom(){
 
 async function renderPage(){
  if(!state.pdfDoc)return;
- activeStroke=null;strokeInfo=null;pendingTap=null;textOp=null;lastTextTap=null; // 描画のやり直しでDOMが入れ替わるため、操作中の状態を初期化
+ activeStroke=null;strokeInfo=null;cancelPendingTap();textOp=null;lastTextTap=null;eraseOp=null;hideEraserRing(); // 描画のやり直しでDOMが入れ替わるため、操作中の状態を初期化
  if(state.renderTasks?.length){state.renderTasks.forEach(t=>{try{t.cancel()}catch{}});state.renderTasks=[]}
  const stage=$('stage');const count=state.displayMode==='double'?2:1;const available=Math.max(260,stage.clientWidth-34);const dpr=Math.min(2.5,window.devicePixelRatio||1);
  if(state.textSel&&(state.textSel.page<state.page||state.textSel.page>=state.page+count))state.textSel=null; // 表示していないページの選択は解除
@@ -400,7 +427,8 @@ function posOnCanvas(canvas,e){const r=canvas.getBoundingClientRect();return {x:
 function redrawInk(canvas,pageNo=Number(canvas.dataset.page)||state.page){const ctx=canvas.getContext('2d');const dpr=canvas.width/canvas.clientWidth;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,canvas.clientWidth,canvas.clientHeight);drawAnnotations(ctx,canvas.clientWidth,canvas.clientHeight,pageNo)}
 let activeStroke=null;   // 描画中のストローク
 let strokeInfo=null;     // 描画中の指／ペンの情報 {id,type,canvas}
-let pendingTap=null;     // テキスト・消しゴムのタップ待ち（指を離した時点で実行）
+let pendingTap=null;     // テキストのタップ待ち（指を離した時点で実行／長押しなら削除の確認）
+function cancelPendingTap(){if(pendingTap){clearTimeout(pendingTap.timer);pendingTap=null}}
 const touchPointers=new Set();
 let multiTouchGesture=false; // 2本以上の指が触れている間 true（ズーム操作中）
 function cancelActiveStroke(){
@@ -414,7 +442,7 @@ window.addEventListener('pointerdown',e=>{
  if(e.pointerType!=='touch')return;
  if(e.isPrimary){touchPointers.clear();multiTouchGesture=false}
  touchPointers.add(e.pointerId);
- if(touchPointers.size>=2){multiTouchGesture=true;pendingTap=null;cancelTextOp();if(strokeInfo&&strokeInfo.type==='touch')cancelActiveStroke()} // 2本目の指が触れた＝ズーム。描きかけの線は破棄
+ if(touchPointers.size>=2){multiTouchGesture=true;cancelPendingTap();cancelEraseOp();cancelTextOp();if(strokeInfo&&strokeInfo.type==='touch')cancelActiveStroke()} // 2本目の指が触れた＝ズーム。描きかけの線は破棄
 },true);
 const releaseTouch=e=>{if(e.pointerType!=='touch')return;touchPointers.delete(e.pointerId);if(!touchPointers.size)multiTouchGesture=false};
 window.addEventListener('pointerup',releaseTouch,true);window.addEventListener('pointercancel',releaseTouch,true);
@@ -425,24 +453,35 @@ function bindInk(canvas,pageNo=state.page){
   if(e.pointerType==='touch'&&multiTouchGesture)return; // 2本指の操作ではペン・テキスト・消しゴムを動かさない
   if(activeStroke){if(e.pointerType==='pen'&&strokeInfo&&strokeInfo.type!=='pen')cancelActiveStroke();else return} // Apple Pencilを優先
   const p=posOnCanvas(canvas,e);
-  if(state.tool==='text'||state.tool==='eraser'){pendingTap={id:e.pointerId,tool:state.tool,pageNo,p,x:e.clientX,y:e.clientY};return}
+  if(state.tool==='text'){
+   const t=pendingTap={id:e.pointerId,tool:'text',pageNo,p,x:e.clientX,y:e.clientY,timer:null};
+   if(hitTestText(pageNo,p)>=0)t.timer=setTimeout(()=>{if(pendingTap!==t)return;cancelPendingTap();const idx=hitTestText(t.pageNo,t.p);if(idx>=0)requestDeleteText(t.pageNo,idx,t.id)},TEXT_LONG_PRESS_MS); // 文字の上を長押し＝削除の確認
+   return;
+  }
+  if(state.tool==='eraser'){ // なぞって消す（少し動くまではタップ扱い）
+   if(eraseOp)return;
+   eraseOp={id:e.pointerId,type:e.pointerType,pageNo,canvas,x0:e.clientX,y0:e.clientY,last:p,moved:false,snapped:false,erased:0};
+   try{canvas.setPointerCapture(e.pointerId)}catch{}
+   return;
+  }
   if(state.tool==='pen'||state.tool==='highlight'){snapshot(pageNo);activeStroke={type:'stroke',tool:state.tool,color:state.color,width:state.tool==='highlight'?.018:.003,points:[p],pageNo};strokeInfo={id:e.pointerId,type:e.pointerType,canvas};currentAnnotations(pageNo).push(activeStroke);canvas.setPointerCapture(e.pointerId);redrawInk(canvas,pageNo)}
  };
  canvas.onpointermove=e=>{
-  if(pendingTap&&pendingTap.id===e.pointerId){if(Math.hypot(e.clientX-pendingTap.x,e.clientY-pendingTap.y)>10)pendingTap=null;return} // 動いたらタップではない
+  if(pendingTap&&pendingTap.id===e.pointerId){if(Math.hypot(e.clientX-pendingTap.x,e.clientY-pendingTap.y)>10)cancelPendingTap();return} // 動いたらタップではない
+  if(eraseOp&&eraseOp.id===e.pointerId){eraseMove(e);return}
   if(!activeStroke||!strokeInfo||e.pointerId!==strokeInfo.id)return; // 描き始めた指／ペン以外の動きは無視
   if(multiTouchGesture&&strokeInfo.type==='touch'){cancelActiveStroke();return}
   activeStroke.points.push(posOnCanvas(canvas,e));redrawInk(canvas,pageNo);
  };
  const finish=e=>{
   if(pendingTap&&pendingTap.id===e.pointerId){
-   const t=pendingTap;pendingTap=null;
+   const t=pendingTap;cancelPendingTap();
    if(e.type==='pointerup'&&!multiTouchGesture){
     if(t.tool==='text'){const idx=hitTestText(t.pageNo,t.p);if(idx>=0)handleTextTap(t.pageNo,idx,t.x,t.y);else if(state.textSel)clearTextSelection();else addTextAt(t.p,t.pageNo)} // 文字をタップ＝選択／ダブルタップ＝文字の修正／空白＝選択解除（選択がなければ新規追加）
-    else{eraseAt(t.p,t.pageNo);redrawInk(canvas,t.pageNo);scheduleSave()}
    }
    return;
   }
+  if(eraseOp&&eraseOp.id===e.pointerId){endErase(e);return}
   if(strokeInfo&&e.pointerId!==strokeInfo.id)return;
   if(activeStroke){activeStroke=null;strokeInfo=null;scheduleSave()}
  };
@@ -476,7 +515,7 @@ function hitTestText(pageNo,p){
  return -1;
 }
 function cancelTextOp(){ // 2本指ズームなどでテキストの移動／サイズ変更を中断し、元に戻す
- const op=textOp;if(!op)return;textOp=null;
+ const op=textOp;if(!op)return;textOp=null;clearTimeout(op.timer);
  op.item.x=op.kind==='move'?op.ox:op.x0;op.item.y=op.kind==='move'?op.oy:op.y0;
  if(op.kind==='resize')op.item.size=op.size0;
  if(op.snapped)dropLastSnapshot(op.pageNo);
@@ -517,21 +556,22 @@ function renderTextSelection(wrap,pageNo){
   e.preventDefault();e.stopPropagation();
   if(e.pointerType==='touch'&&multiTouchGesture)return;
   if(textOp)return;
-  textOp={kind:'move',id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:item.x,oy:item.y,moved:false,snapped:false,pageNo,item,refresh,el};
+  const op0=textOp={kind:'move',id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:item.x,oy:item.y,moved:false,snapped:false,pageNo,item,refresh,el,timer:null};
   try{el.setPointerCapture(e.pointerId)}catch{}
+  op0.timer=setTimeout(()=>{if(textOp!==op0||op0.moved)return;textOp=null;try{el.releasePointerCapture(op0.id)}catch{}requestDeleteText(pageNo,index,op0.id)},TEXT_LONG_PRESS_MS); // 動かさず長押し＝削除の確認
  });
  el.addEventListener('pointermove',e=>{
   const op=textOp;if(!op||op.kind!=='move'||op.id!==e.pointerId||op.el!==el)return;
   if(multiTouchGesture&&e.pointerType==='touch'){cancelTextOp();return}
   const dx=e.clientX-op.sx,dy=e.clientY-op.sy;
-  if(!op.moved){if(Math.abs(dx)+Math.abs(dy)<=4)return;op.moved=true;snapshot(pageNo);op.snapped=true}
+  if(!op.moved){if(Math.abs(dx)+Math.abs(dy)<=4)return;op.moved=true;clearTimeout(op.timer);snapshot(pageNo);op.snapped=true}
   const W=wrap.offsetWidth,H=wrap.offsetHeight,b=textBox(item,W,H);
   const left=clampNum(op.ox*W+dx,0,W-b.width),top=clampNum(op.oy*H-b.size*.92+dy,0,H-b.height);
   item.x=left/W;item.y=(top+b.size*.92)/H;refresh();
  });
  const endMove=(e,cancelled)=>{
   const op=textOp;if(!op||op.kind!=='move'||op.id!==e.pointerId||op.el!==el)return;
-  textOp=null;
+  textOp=null;clearTimeout(op.timer);
   if(op.moved)scheduleSave();else if(!cancelled)handleTextTap(pageNo,index,e.clientX,e.clientY);
  };
  el.addEventListener('pointerup',e=>endMove(e,false));el.addEventListener('pointercancel',e=>endMove(e,true));
@@ -566,8 +606,116 @@ function renderTextSelection(wrap,pageNo){
  });
  wrap.appendChild(el);
 }
+/* ===== テキストの長押し削除（テキストモード中） ===== */
+const TEXT_LONG_PRESS_MS=600;
+async function requestDeleteText(pageNo,index,pointerId=null){
+ const item=currentAnnotations(pageNo)[index];if(!item||item.type!=='text')return;
+ const flat=String(item.text||'').replace(/\s+/g,' '),shown=flat.length>40?flat.slice(0,40)+'…':flat;
+ const ok=await confirmDialog('テキストを削除しますか？',`「${shown}」を削除します。（「←」で元に戻せます）`,'削除',pointerId);
+ if(!ok)return;
+ const list=currentAnnotations(pageNo),i=list.indexOf(item);if(i<0)return;
+ snapshot(pageNo);list.splice(i,1);clearTextSelection();
+ const canvas=inkCanvasOf(pageNo);if(canvas)redrawInk(canvas,pageNo);
+ scheduleSave();toast('テキストを削除しました');
+}
+
+/* ===== 消しゴム：なぞってペン・マーカーを消す ／ テキストは従来どおりタップで削除 =====
+   判定サイズ（1〜100%）は「消しゴム」ボタンの長押しで調整。テキストのタップ削除には影響しない。 */
+let eraseOp=null,eraserRing=null;
+const eraserPercent=()=>Math.max(1,Math.min(100,Math.round(Number(ui.eraserSize)||30)));
+const eraserRadiusFrac=()=>.002+(eraserPercent()-1)*.0006; // 判定サイズ1〜100% → 半径がページ幅の約0.2〜6%
+function ptSegDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(ax+t*dx),py-(ay+t*dy))}
+function segSegDist(ax,ay,bx,by,cx,cy,dx,dy){
+ const o=(px,py,qx,qy,rx,ry)=>(qx-px)*(ry-py)-(qy-py)*(rx-px);
+ const d1=o(cx,cy,dx,dy,ax,ay),d2=o(cx,cy,dx,dy,bx,by),d3=o(ax,ay,bx,by,cx,cy),d4=o(ax,ay,bx,by,dx,dy);
+ if((d1>0)!==(d2>0)&&(d3>0)!==(d4>0))return 0; // 交差している
+ return Math.min(ptSegDist(ax,ay,cx,cy,dx,dy),ptSegDist(bx,by,cx,cy,dx,dy),ptSegDist(cx,cy,ax,ay,bx,by),ptSegDist(dx,dy,ax,ay,bx,by));
+}
+// 消しゴムの軌跡(a→b, px)に触れたペン／マーカーの番号を返す（線の太さ分も判定に含める）
+function strokesHitBy(pageNo,ax,ay,bx,by,W,H,r){
+ const hits=[];
+ currentAnnotations(pageNo).forEach((it,i)=>{
+  if(it.type==='text'||!it.points||!it.points.length)return;
+  const th=r+(it.width||.003)*W/2,pts=it.points;let hit=false;
+  if(pts.length===1)hit=ptSegDist(pts[0].x*W,pts[0].y*H,ax,ay,bx,by)<=th;
+  else for(let k=1;k<pts.length&&!hit;k++)hit=segSegDist(pts[k-1].x*W,pts[k-1].y*H,pts[k].x*W,pts[k].y*H,ax,ay,bx,by)<=th;
+  if(hit)hits.push(i);
+ });
+ return hits;
+}
+function revertLastSnapshot(pageNo){ // 直前に積んだ履歴を取り除き、注釈もその時点の状態へ戻す
+ const last=state.undo[state.undo.length-1];
+ if(last&&last.page===pageNo){state.undo.pop();state.annotations[String(pageNo)]=last.items;state.redo=last.redoBefore||[];updateUndoRedoButtons();return true}
+ return false;
+}
+function showEraserRing(x,y,canvas){
+ if(!eraserRing){eraserRing=document.createElement('div');eraserRing.className='eraser-ring';document.body.appendChild(eraserRing)}
+ const d=2*eraserRadiusFrac()*canvas.clientWidth;
+ eraserRing.style.width=d+'px';eraserRing.style.height=d+'px';eraserRing.style.left=x+'px';eraserRing.style.top=y+'px';
+}
+function hideEraserRing(){if(eraserRing){eraserRing.remove();eraserRing=null}}
+function eraseAlong(op,a,b){
+ const W=op.canvas.clientWidth,H=op.canvas.clientHeight;
+ const hits=strokesHitBy(op.pageNo,a.x*W,a.y*H,b.x*W,b.y*H,W,H,eraserRadiusFrac()*W);
+ if(!hits.length)return;
+ if(!op.snapped){snapshot(op.pageNo);op.snapped=true} // 1回のなぞりを1つの操作として履歴に残す
+ const items=currentAnnotations(op.pageNo);
+ hits.sort((x,y)=>y-x).forEach(i=>items.splice(i,1));
+ op.erased+=hits.length;redrawInk(op.canvas,op.pageNo);
+}
+function eraseMove(e){
+ const op=eraseOp;
+ if(multiTouchGesture&&op.type==='touch'){cancelEraseOp();return}
+ const p=posOnCanvas(op.canvas,e);
+ if(!op.moved){if(Math.hypot(e.clientX-op.x0,e.clientY-op.y0)<=5)return;op.moved=true} // 少し動くまでは「タップ」扱い
+ showEraserRing(e.clientX,e.clientY,op.canvas);
+ eraseAlong(op,op.last,p);op.last=p;
+}
+function eraseTap(op){ // なぞらずに離した＝タップ：その位置のペン／マーカーと、近くのテキストを消す
+ const {canvas,pageNo}=op,p=op.last,W=canvas.clientWidth,H=canvas.clientHeight;
+ const remove=new Set(strokesHitBy(pageNo,p.x*W,p.y*H,p.x*W,p.y*H,W,H,eraserRadiusFrac()*W));
+ const items=currentAnnotations(pageNo);let ti=-1,bd=.035; // テキストは従来のタップ判定（判定サイズの設定は無関係）
+ items.forEach((it,i)=>{if(it.type==='text'){const d=distance(p,{x:it.x,y:it.y});if(d<bd){bd=d;ti=i}}});
+ if(ti>=0)remove.add(ti);
+ if(!remove.size)return;
+ snapshot(pageNo);[...remove].sort((x,y)=>y-x).forEach(i=>items.splice(i,1));
+ redrawInk(canvas,pageNo);scheduleSave();toast('注釈を消しました');
+}
+function endErase(e){
+ const op=eraseOp;eraseOp=null;hideEraserRing();
+ try{op.canvas.releasePointerCapture(op.id)}catch{}
+ if(e.type!=='pointerup'||multiTouchGesture){if(op.erased)scheduleSave();return}
+ if(!op.moved){eraseTap(op);return}
+ if(op.erased){scheduleSave();toast('注釈を消しました')}
+}
+function cancelEraseOp(){ // 2本指ズームなどで消しゴム操作を中断し、消した分も元に戻す
+ const op=eraseOp;if(!op)return;eraseOp=null;hideEraserRing();
+ try{op.canvas.releasePointerCapture(op.id)}catch{}
+ if(op.snapped){revertLastSnapshot(op.pageNo);if(op.canvas.isConnected)redrawInk(op.canvas,op.pageNo)}
+}
+
+/* ===== 消しゴムの判定サイズ調整ポップ（「消しゴム」ボタンを長押しで表示／ポップ外をタップで閉じる） ===== */
+const eraserBtn=document.querySelector('[data-tool="eraser"]');
+let eraserPressTimer=null,eraserPressId=null;
+function openEraserPopup(){
+ const pop=$('eraserPopup'),r=eraserBtn.getBoundingClientRect();
+ $('eraserSize').value=eraserPercent();$('eraserSizeVal').textContent=eraserPercent()+'%';
+ $('eraserPopupBackdrop').hidden=false;pop.hidden=false;
+ pop.style.left=Math.max(8,Math.min(r.left,window.innerWidth-pop.offsetWidth-8))+'px';
+ pop.style.top=(r.bottom+8)+'px';
+}
+function closeEraserPopup(){$('eraserPopup').hidden=true;$('eraserPopupBackdrop').hidden=true}
+eraserBtn.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ clearTimeout(eraserPressTimer);eraserPressId=e.pointerId;
+ eraserPressTimer=setTimeout(()=>{eraserPressTimer=null;setTool('eraser');openEraserPopup();guardClicksUntilRelease(eraserPressId)},500);
+});
+['pointerup','pointercancel','pointerleave'].forEach(t=>eraserBtn.addEventListener(t,()=>{clearTimeout(eraserPressTimer);eraserPressTimer=null}));
+eraserBtn.addEventListener('contextmenu',e=>e.preventDefault());
+$('eraserPopupBackdrop').addEventListener('click',()=>{if(Date.now()<clickGuardUntil)return;closeEraserPopup()}); // ポップ外のどこをタップしても閉じる（その操作自体は行わない）
+$('eraserSize').addEventListener('input',e=>{const v=Number(e.target.value);ui.eraserSize=v;saveUi();$('eraserSizeVal').textContent=v+'%'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('eraserPopup').hidden)closeEraserPopup()});
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
-function eraseAt(p,pageNo=state.page){const items=currentAnnotations(pageNo);let best=-1,bestD=.035;items.forEach((item,i)=>{let d=1;if(item.type==='text')d=distance(p,{x:item.x,y:item.y});else if(item.points?.length){d=Math.min(...item.points.map(pt=>distance(p,pt)))}if(d<bestD){bestD=d;best=i}});if(best>=0){snapshot(pageNo);items.splice(best,1);toast('注釈を消しました')}}
 async function addShortcut(){if(!state.pdfDoc){toast('先にPDFを開いてください');return}const name=await ask('ページショートカットを登録','例：導入、NPC一覧、クライマックス','ショートカット名',`ページ ${state.page}`);if(!name)return;state.shortcuts.push({id:newId('s'),name,page:state.page});renderShortcuts();scheduleSave()}
 $('pageMemo').addEventListener('input',()=>{state.memos[String(state.page)]=$('pageMemo').value;scheduleSave()});
 async function openPdfPicker(){ $('pdfFile').click() }
@@ -579,6 +727,16 @@ $('exportBtn').onclick=async()=>{if(!state.pdfDoc){toast('先にPDFを開いて�
 $('addShortcutBtn').onclick=addShortcut;
 $('prevPage').onclick=()=>goToPage(state.page-(state.displayMode==='double'?2:1));$('nextPage').onclick=()=>goToPage(state.page+(state.displayMode==='double'?2:1));$('goPage').onclick=()=>goToPage($('pageNumber').value);$('pageNumber').addEventListener('keydown',e=>{if(e.key==='Enter')goToPage(e.target.value)});
 $('zoomIn').onclick=async()=>{state.zoom=Math.min(2.2,Math.round((state.zoom+.05)*100)/100);await renderPage();scheduleSave()};$('zoomOut').onclick=async()=>{state.zoom=Math.max(.20,Math.round((state.zoom-.05)*100)/100);await renderPage();scheduleSave()};$('fitBtn').onclick=async()=>{state.zoom=1;await renderPage();scheduleSave()};
+// 縦に合わせる：現在のページ全体が表示領域の高さに収まる倍率にする（「横に合わせる」の縦版）
+$('fitHeightBtn').onclick=async()=>{
+ if(!state.pdfDoc)return;
+ const stage=$('stage'),page=await state.pdfDoc.getPage(state.page),vp=page.getViewport({scale:1});
+ const count=state.displayMode==='double'?2:1,available=Math.max(260,stage.clientWidth-34);
+ const base=((count===2?(available-12)/2:available))/page.view[2];                    // renderPageと同じ「横に合わせた」基準の拡大率
+ const availH=stage.clientHeight-parseFloat(getComputedStyle(stage).paddingTop)-12;  // 上の余白と少しのゆとりを除いた高さ
+ state.zoom=Math.max(.20,Math.min(2.2,Math.floor(availH/vp.height/base*100)/100));
+ await renderPage();stage.scrollTop=0;scheduleSave();
+};
 $('zoomLabel').onclick=async()=>{
  if(!state.pdfDoc){toast('先にPDFを開いてください');return}
  const input=await ask('表示サイズを入力','20〜220の数値（％）を入力してください。','表示サイズ（％）',String(Math.round(state.zoom*100)),{inputMode:'numeric'});
@@ -601,7 +759,7 @@ function applyHistory(entry,from,to){ // from: 取り出した履歴 / to: 反�
 }
 function undo(){const last=state.undo.pop();if(!last){toast('取り消せる操作がありません');return}applyHistory(last,state.undo,state.redo);updateUndoRedoButtons();toast('直前の注釈を取り消しました')}
 function redo(){const next=state.redo.pop();if(!next){toast('復元できる操作がありません');return}applyHistory(next,state.redo,state.undo);updateUndoRedoButtons();toast('取り消した操作を復元しました')}
-function setTool(tool){state.tool=tool;if(tool!=='text')clearTextSelection();document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));const stage=$('stage');stage.classList.toggle('drawing',tool==='pen'||tool==='highlight'||tool==='eraser'||tool==='text');document.querySelectorAll('.ink-canvas').forEach(canvas=>canvas.style.touchAction=tool==='select'?'pan-y':'none');setStatus(({select:'閲覧モード：PDFをスクロールできます',pen:'ペン：Apple Pencilまたは指で描画',highlight:'マーカー：ドラッグしてハイライト',text:'テキスト：空白をタップで追加／文字をタップで選択（移動・サイズ変更）／ダブルタップで文字を修正',eraser:'消しゴム：注釈の近くをタップ'})[tool])}
+function setTool(tool){state.tool=tool;if(tool!=='text')clearTextSelection();document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));const stage=$('stage');stage.classList.toggle('drawing',tool==='pen'||tool==='highlight'||tool==='eraser'||tool==='text');document.querySelectorAll('.ink-canvas').forEach(canvas=>canvas.style.touchAction=tool==='select'?'pan-y':'none');setStatus(({select:'閲覧モード：PDFをスクロールできます',pen:'ペン：Apple Pencilまたは指で描画',highlight:'マーカー：ドラッグしてハイライト',text:'テキスト：空白をタップで追加／文字をタップで選択（移動・サイズ変更）／ダブルタップで文字を修正／長押しで削除',eraser:'消しゴム：ペン・マーカーはなぞって消去／テキストはタップで削除（ボタン長押しで判定サイズを調整）'})[tool])}
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));$('inkColor').oninput=e=>state.color=e.target.value;
 /* ===== 左側の項目：各項目の開閉／左側全体の表示・非表示 ===== */
 const UI_KEY='trpg-pdf-workspace-ui';
@@ -627,17 +785,17 @@ function setSidebar(show){
  }
  syncSidebarUI();
 }
-$('sidebarToggle').onclick=()=>setSidebar(!sidebarVisible());
 $('sidebarCollapseBtn').onclick=()=>setSidebar(false);
 $('sidebarOpenTab').onclick=()=>setSidebar(true);
 if(narrowMQ.addEventListener)narrowMQ.addEventListener('change',syncSidebarUI);
 setupPanels();
 if(!narrowMQ.matches&&ui.sidebarCollapsed)$('workspace').classList.add('sb-collapsed');
 syncSidebarUI();updateUndoRedoButtons();
+function updateSearchNav(){const show=state.searchMatches.length>1;$('searchPrev').hidden=!show;$('searchNext').hidden=!show} // 「前」「次」は、検索を実行して複数ヒットしたときだけ表示
 async function searchPdf(){
  if(!state.pdfDoc){toast('先にPDFを開いてください');return}const q=$('searchInput').value.trim().toLocaleLowerCase();if(!q)return;const matches=[];setStatus('PDF内を検索しています…');
  for(let i=1;i<=state.pdfDoc.numPages;i++){const pg=await state.pdfDoc.getPage(i);const content=await pg.getTextContent();const text=content.items.map(x=>x.str||'').join(' ').toLocaleLowerCase();if(text.includes(q))matches.push(i)}
- state.searchMatches=matches;state.searchIndex=matches.length?0:-1;const results=$('searchResults');results.innerHTML='';
+ state.searchMatches=matches;state.searchIndex=matches.length?0:-1;updateSearchNav();const results=$('searchResults');results.innerHTML='';
  if(!matches.length){results.textContent='一致するページはありません'}else{const summary=document.createElement('div');summary.textContent=`${matches.length}ページで見つかりました。ページ番号をタップすると移動します。`;summary.style.marginBottom='7px';results.appendChild(summary);matches.forEach((pageNo,index)=>{const b=document.createElement('button');b.type='button';b.textContent=`${pageNo}ページへ移動`;b.style.display='block';b.style.width='100%';b.style.textAlign='left';b.style.margin='4px 0';b.style.minHeight='36px';b.onclick=()=>{state.searchIndex=index;goToPage(pageNo)};results.appendChild(b)})}
  if(matches.length)await goToPage(matches[0]);setStatus('検索完了')
 }
