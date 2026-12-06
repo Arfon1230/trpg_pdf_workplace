@@ -3,7 +3,7 @@
 //       開くたびにGitHubから最新を取得し、オフライン／通信が遅いときだけ保存済みのものを使う。
 //       PDF.jsなどの外部ライブラリ（バージョン固定のURL）は「キャッシュ優先」。
 // ※ 作業内容（PDF・注釈・メモ・ショートカット）はIndexedDBに保存されており、このキャッシュとは無関係なので、更新しても消えません。
-const CACHE_NAME = 'trpg-pdf-workspace-v1.0.9';
+const CACHE_NAME = 'trpg-pdf-workspace-v1.0.10';
 const NETWORK_TIMEOUT_MS = 4000; // これ以上待っても応答がなければ保存済みのファイルで起動
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 const CDN = [
